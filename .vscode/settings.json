@@ -1,0 +1,13 @@
+{
+  "dart.flutterSdkPath": "/Users/Shared/OctoLab/flutter",
+  "dart.env": { "PUB_CACHE": "/Users/Shared/OctoLab/pub-cache" },
+  "terminal.integrated.env.osx": {
+    "PATH": "/Users/Shared/OctoLab/flutter/bin:${env:PATH}",
+    "PUB_CACHE": "/Users/Shared/OctoLab/pub-cache"
+  },
+  "dart.flutterHotReloadOnSave": "all",
+  "dart.checkForSdkUpdates": false,
+  "editor.formatOnSave": true,
+  "editor.fontSize": 15,
+  "files.autoSave": "off"
+}
