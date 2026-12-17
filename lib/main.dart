@@ -371,14 +371,27 @@ class _RadonBoyHomeState extends State<RadonBoyHome> {
         backgroundColor: const Color(0xFF000000),
         surfaceTintColor: Colors.transparent,
         titleSpacing: 18,
-        title: const Text(
-          'RADON BOY',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.5,
-          ),
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: Color(0xFFFF3B30),
+                shape: BoxShape.circle,
+              ),
+              child: SizedBox(width: 8, height: 8),
+            ),
+            SizedBox(width: 10),
+            Text(
+              'RADON BOY',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.5,
+              ),
+            ),
+          ],
         ),
         actions: [
           Container(
@@ -640,7 +653,34 @@ class _ExplorePage extends StatelessWidget {
             ],
           ),
         ),
-        _ScienceVideoPlaylist(height: videoHeight, language: language),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: const Color(0x660D0D0D),
+            border: Border.all(color: const Color(0xFF383838)),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(3, 2, 3, 10),
+                child: Text(
+                  language == _AppLanguage.mn
+                      ? 'СОНИРХОЛТОЙ БИЧЛЭГҮҮД'
+                      : 'INTERESTING VIDEOS',
+                  style: const TextStyle(
+                    color: Color(0xFFE7E7E7),
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.3,
+                  ),
+                ),
+              ),
+              _ScienceVideoPlaylist(height: videoHeight, language: language),
+            ],
+          ),
+        ),
         const SizedBox(height: 32),
         Text(
           language == _AppLanguage.mn
