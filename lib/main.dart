@@ -1502,6 +1502,11 @@ const _previouslyUsedScienceVideoIds = <String>{
   'GSFC_20180314_Aurora_m12865_Steve',
 };
 
+const _verifiedScienceSoundClips = <_ScienceVideoClip>[
+  _ScienceVideoClip('JPL-20210222-M2020f-0003a-M2020_Audio_A_002'),
+  _ScienceVideoClip('JPL-20210222-M2020f-0003b-M2020_Audio_B_002'),
+];
+
 const _scienceVideoHistoryKey = 'science_video_seen_ids_v1';
 const _maximumScienceVideoPage = 10;
 
@@ -1546,6 +1551,12 @@ class _ScienceVideoPlaylistState extends State<_ScienceVideoPlaylist>
       _seenVideoIds.addAll(
         _preferences!.getStringList(_scienceVideoHistoryKey) ?? const [],
       );
+      for (final clip in _verifiedScienceSoundClips) {
+        if (!_seenVideoIds.contains(clip.nasaId) &&
+            _queuedVideoIds.add(clip.nasaId)) {
+          _queue.add(clip);
+        }
+      }
       await _loadMoreCandidates();
       await _advanceToNextClip();
     } on Exception catch (error) {
@@ -1785,6 +1796,7 @@ class _ScienceVideoPlaylistState extends State<_ScienceVideoPlaylist>
           setState(() {
             _controller = nextController;
             _error = null;
+            _audioError = false;
           });
           if (previousController != null) {
             previousController.removeListener(_handleVideoChanged);
