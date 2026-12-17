@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.radonboy.app</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/open</string>
+    <string>-a</string>
+    <string>/Applications/Visual Studio Code.app</string>
+    <string>__PROJECT_DIR__</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>__HOME_DIR__/Library/Logs/RadonBoy/stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME_DIR__/Library/Logs/RadonBoy/stderr.log</string>
+</dict>
+</plist>

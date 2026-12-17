@@ -7,6 +7,7 @@
   },
   "dart.flutterHotReloadOnSave": "all",
   "dart.checkForSdkUpdates": false,
+  "task.allowAutomaticTasks": "on",
   "editor.formatOnSave": true,
   "editor.fontSize": 15,
   "files.autoSave": "off"
