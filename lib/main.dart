@@ -1528,6 +1528,8 @@ class _ScienceVideoPlaylistState extends State<_ScienceVideoPlaylist>
   bool _isAdvancing = false;
   bool _lastSearchFailed = false;
   bool _historyWarning = false;
+  bool _soundEnabled = false;
+  bool _audioError = false;
 
   @override
   bool get wantKeepAlive => true;
@@ -1766,7 +1768,7 @@ class _ScienceVideoPlaylistState extends State<_ScienceVideoPlaylist>
             ),
           );
           await nextController.initialize();
-          await nextController.setVolume(0);
+          await nextController.setVolume(_soundEnabled ? 1 : 0);
           await nextController.setLooping(false);
           if (!mounted) {
             await nextController.dispose();
@@ -1823,6 +1825,25 @@ class _ScienceVideoPlaylistState extends State<_ScienceVideoPlaylist>
     }
   }
 
+  Future<void> _toggleSound() async {
+    final controller = _controller;
+    if (controller == null) return;
+
+    final soundEnabled = !_soundEnabled;
+    try {
+      await controller.setVolume(soundEnabled ? 1 : 0);
+      if (mounted) {
+        setState(() {
+          _soundEnabled = soundEnabled;
+          _audioError = false;
+        });
+      }
+    } on Exception catch (error) {
+      debugPrint('Science video audio could not be changed: $error');
+      if (mounted) setState(() => _audioError = true);
+    }
+  }
+
   @override
   void dispose() {
     _controller
@@ -1845,95 +1866,164 @@ class _ScienceVideoPlaylistState extends State<_ScienceVideoPlaylist>
               ? 'Одоогоор шинэ бичлэг олдсонгүй'
               : 'No new footage is available right now');
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(10),
-      child: SizedBox(
-        height: widget.height,
-        width: double.infinity,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            if (initialized)
-              FittedBox(
-                fit: BoxFit.cover,
-                child: SizedBox(
-                  width: videoSize.width,
-                  height: videoSize.height,
-                  child: VideoPlayer(controller!),
-                ),
-              )
-            else
-              ColoredBox(
-                color: const Color(0xFF101010),
-                child: Center(
-                  child: _error == null
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : Text(
-                          loadingMessage,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: SizedBox(
+            height: widget.height,
+            width: double.infinity,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (initialized)
+                  FittedBox(
+                    fit: BoxFit.cover,
+                    child: SizedBox(
+                      width: videoSize.width,
+                      height: videoSize.height,
+                      child: VideoPlayer(controller!),
+                    ),
+                  )
+                else
+                  ColoredBox(
+                    color: const Color(0xFF101010),
+                    child: Center(
+                      child: _error == null
+                          ? const CircularProgressIndicator(color: Colors.white)
+                          : Text(
+                              loadingMessage,
+                              style: const TextStyle(
+                                color: Color(0xFFBDBDBD),
+                                fontSize: 13,
+                              ),
+                            ),
+                    ),
+                  ),
+                if (initialized && _historyWarning)
+                  Positioned(
+                    right: 14,
+                    bottom: 14,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: const Color(0xB8000000),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 11,
+                          vertical: 7,
+                        ),
+                        child: Text(
+                          widget.language == _AppLanguage.mn
+                              ? 'ҮЗСЭН ТҮҮХ ХАДГАЛАГДСАНГҮЙ'
+                              : 'WATCH HISTORY NOT SAVED',
                           style: const TextStyle(
-                            color: Color(0xFFBDBDBD),
-                            fontSize: 13,
+                            color: Colors.white,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.0,
                           ),
                         ),
-                ),
-              ),
-            if (initialized && _historyWarning)
-              Positioned(
-                right: 14,
-                bottom: 14,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: const Color(0xB8000000),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 11,
-                      vertical: 7,
+                      ),
                     ),
-                    child: Text(
-                      widget.language == _AppLanguage.mn
-                          ? 'ҮЗСЭН ТҮҮХ ХАДГАЛАГДСАНГҮЙ'
-                          : 'WATCH HISTORY NOT SAVED',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.0,
+                  ),
+                Positioned(
+                  left: 14,
+                  bottom: 14,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: const Color(0xB8000000),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 11,
+                        vertical: 7,
+                      ),
+                      child: Text(
+                        'NASA · '
+                        '${widget.language == _AppLanguage.mn ? 'ШИНЖЛЭХ УХААНЫ ДҮРС' : 'SCIENCE FOOTAGE'}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.0,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            Positioned(
-              left: 14,
-              bottom: 14,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: const Color(0xB8000000),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 11,
-                    vertical: 7,
-                  ),
-                  child: Text(
-                    'NASA · '
-                    '${widget.language == _AppLanguage.mn ? 'ШИНЖЛЭХ УХААНЫ ДҮРС' : 'SCIENCE FOOTAGE'}',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 9,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.0,
+              ],
+            ),
+          ),
+        ),
+        if (initialized) ...[
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Semantics(
+              button: true,
+              label: _soundEnabled
+                  ? (widget.language == _AppLanguage.mn
+                        ? 'Дууг унтраах'
+                        : 'Turn sound off')
+                  : (widget.language == _AppLanguage.mn
+                        ? 'Дууг асаах'
+                        : 'Turn sound on'),
+              child: Material(
+                color: const Color(0xFF171717),
+                borderRadius: BorderRadius.circular(18),
+                child: InkWell(
+                  onTap: () => unawaited(_toggleSound()),
+                  borderRadius: BorderRadius.circular(18),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          _soundEnabled ? Icons.volume_up : Icons.volume_off,
+                          color: _soundEnabled
+                              ? const Color(0xFFF4F4F0)
+                              : const Color(0xFFAAAAAA),
+                          size: 17,
+                        ),
+                        const SizedBox(width: 7),
+                        Text(
+                          widget.language == _AppLanguage.mn
+                              ? (_soundEnabled ? 'ДУУТАЙ' : 'ДУУГҮЙ')
+                              : (_soundEnabled ? 'SOUND ON' : 'MUTED'),
+                          style: const TextStyle(
+                            color: Color(0xFFE7E7E7),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
             ),
-          ],
-        ),
-      ),
+          ),
+          if (_audioError)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                widget.language == _AppLanguage.mn
+                    ? 'Энэ бичлэгийн дууг өөрчилж чадсангүй.'
+                    : 'Could not change this video’s audio.',
+                style: const TextStyle(color: Color(0xFFFF8A80), fontSize: 11),
+              ),
+            ),
+        ],
+      ],
     );
   }
 }
