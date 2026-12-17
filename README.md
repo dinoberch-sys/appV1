@@ -1,17 +1,18 @@
-# flutter_ehlel
+# Radon Boy
 
-A new Flutter project.
+Шинжлэх ухааны мэдээ болон дүрс бичлэгийг нэг дороос.
 
-## Getting Started
+## Нийтэд ашиглах
 
-This project is a starting point for a Flutter application.
+Веб апп: https://dinoberch-sys.github.io/appV1/
 
-A few resources to get you started if this is your first Flutter project:
+Код өөрчлөгдөн `main` branch-д push хийгдэх бүрд GitHub Actions веб хувилбарыг build хийн GitHub Pages-д байршуулна.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Дотоодод ажиллуулах
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter SDK суулгаад төслийн хавтсанд:
+
+```sh
+flutter pub get
+flutter run -d chrome
+```

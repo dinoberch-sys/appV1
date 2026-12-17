@@ -1,11 +1,11 @@
 {
-    "name": "flutter_ehlel",
-    "short_name": "flutter_ehlel",
-    "start_url": ".",
+    "name": "Radon Boy",
+    "short_name": "Radon Boy",
+    "start_url": "./",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Radon Boy — шинжлэх ухааны мэдээ, дүрс бичлэг.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
